@@ -1,0 +1,178 @@
+/* seventeeth.com — feuille de style commune.
+   Design system : voir la partie « Design system » du CLAUDE.md (hors dépôt) et OPS-65. Toute valeur passe par les variables de :root. */
+
+/* ---------- Polices (hébergées sur le site, licence OFL) ---------- */
+/* Basteleur Moonlight (Keussel, Velvetyne) : fichier d'origine, non modifié (nom réservé). */
+@font-face{font-family:"Basteleur Moonlight"; src:url("../fonts/basteleur-moonlight.woff2") format("woff2"); font-display:swap}
+@font-face{font-family:"Fragment Mono"; src:url("../fonts/fragment-mono.woff2") format("woff2"); font-display:swap}
+/* Effets pixel : Departure Mono (Helena Zhang), et Moon Pixel 1 à 4, dérivées de Basteleur Moonlight. */
+@font-face{font-family:"Departure Mono"; src:url("../fonts/departure-mono.woff2") format("woff2"); font-display:block}
+@font-face{font-family:"Moon Pixel 1"; src:url("../fonts/moon-pixel-1.woff2") format("woff2"); font-display:block}
+@font-face{font-family:"Moon Pixel 2"; src:url("../fonts/moon-pixel-2.woff2") format("woff2"); font-display:block}
+@font-face{font-family:"Moon Pixel 3"; src:url("../fonts/moon-pixel-3.woff2") format("woff2"); font-display:block}
+@font-face{font-family:"Moon Pixel 4"; src:url("../fonts/moon-pixel-4.woff2") format("woff2"); font-display:block}
+
+/* ---------- Variables ---------- */
+:root{
+  --bg:#FDFBF7; --ink:#1B1A1B; --hl:#F7FF98; --black:#0E0E0E; --soft:#C9C7C0;
+  --icon-bg:#D9D9D5; --eye:#E9E7DF;
+  --display:"Basteleur Moonlight", Georgia, serif;
+  --text:"Fragment Mono", ui-monospace, Menlo, monospace;
+  --d1:clamp(46px, 7.2vw, 132px); --d2:clamp(32px, 3.9vw, 66px);
+  --g:clamp(20px, 3.4vw, 52px); --cg:clamp(16px, 2.2vw, 36px); --sec:clamp(64px, 9.5vw, 150px);
+  --eo:cubic-bezier(.23, 1, .32, 1);
+  --dpx:-.0184em;   /* recale la chasse de Departure Mono (0,636 em) sur celle de Fragment Mono (0,618 em) */
+  color-scheme:light;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth; overflow-x:hidden}
+body{margin:0; background:var(--bg); color:var(--ink); font:16.5px/1.62 var(--text); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent}
+::selection{background:var(--hl); color:var(--ink)}
+:focus-visible{outline:2px solid currentColor; outline-offset:4px}
+a{color:inherit}
+h1,h2,p,ul{margin:0}
+img,svg{display:block}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.skip{position:absolute; left:var(--g); top:-100px; z-index:10; padding:10px 14px; background:var(--ink); color:var(--bg)}
+.skip:focus{top:12px}
+
+/* ---------- Grille : 12 colonnes, les textes partent toujours de la colonne 7 ---------- */
+.grid{display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--cg); padding-inline:var(--g)}
+.a{grid-column:1 / 7}
+.b{grid-column:7 / 13}
+section{padding-block:var(--sec)}
+
+/* ---------- Titres ---------- */
+h1,h2{font-weight:400; font-family:var(--display); letter-spacing:-.01em}
+h2{font-size:var(--d2); line-height:1; text-wrap:balance}
+.big{font-size:var(--d1); line-height:.92}
+/* Le surligneur : bande jaune derrière le texte */
+.mark{padding:0 .1em; margin:0 -.1em; background:linear-gradient(transparent 14%, var(--hl) 14%, var(--hl) 90%, transparent 90%); -webkit-box-decoration-break:clone; box-decoration-break:clone}
+
+/* Effet pixel des grands titres : les lettres sont découpées par le JS ; près du pointeur, elles passent en Moon Pixel.
+   Chaque lettre garde la largeur de sa version nette (fixée par le JS) : rien ne bouge autour. */
+.pxt .w{white-space:nowrap}
+.pxt .l{display:inline-block; text-align:center; position:relative; z-index:1}   /* devant le surligneur de la ligne suivante */
+.l.g1{font-family:"Moon Pixel 1", var(--display)}
+.l.g2{font-family:"Moon Pixel 2", var(--display)}
+.l.g3,.l.g4{font-family:"Moon Pixel 3", var(--display)}
+.l.g5,.l.g6{font-family:"Moon Pixel 4", var(--display)}
+
+/* Effet pixel des liens : au survol, le mot est redessiné en Departure Mono, lettre pour lettre, à sa place */
+.px{position:relative; display:inline-block}
+.px::after{content:attr(data-t); position:absolute; left:0; top:0; white-space:nowrap; font-family:"Departure Mono", monospace; letter-spacing:calc(var(--lsx, 0em) + var(--dpx)); color:var(--pxc, var(--ink)); visibility:hidden}
+@media (hover:hover){
+  a:hover .px{color:transparent}
+  a:hover .px::after{visibility:visible}
+}
+
+/* ---------- En-tête ---------- */
+.top{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:clamp(18px, 2.4vw, 32px) var(--g)}
+.logo{display:block; color:var(--ink)}
+.logo svg{width:clamp(120px, 10.5vw, 168px); height:auto}
+.nav{display:flex; align-items:center; gap:clamp(16px, 2.4vw, 38px); font-size:clamp(14.5px, 1.05vw, 16.5px); line-height:1}
+.nav a{text-decoration:none; padding:14px 0}
+/* « Contact » : le même coup de surligneur que « play games. », sans arrondi */
+.nav .hi{padding:9px .5em; margin-right:-.5em; background:linear-gradient(transparent 12%, var(--hl) 12%, var(--hl) 88%, transparent 88%); transition:transform 160ms var(--eo)}
+.nav .hi:active{transform:scale(.97)}
+
+/* ---------- Accroche ---------- */
+.hero{position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; gap:clamp(40px, 6vw, 96px);
+  min-height:clamp(400px, 58svh, 680px); padding:clamp(28px, 4vw, 64px) var(--g) clamp(56px, 6.5vw, 104px)}
+.hero h1{position:relative; z-index:1; font-size:var(--d1); line-height:.92; cursor:default}
+.intro{position:relative; z-index:1; max-width:26ch; font-size:clamp(17px, 1.35vw, 21px); line-height:1.45; letter-spacing:-.01em; text-wrap:balance}
+.intro .nw{white-space:nowrap}
+.intro a{text-decoration:none}
+.intro a .px{text-decoration:underline; text-decoration-color:var(--ink); text-decoration-thickness:1.5px; text-underline-offset:4px}
+
+/* Pâté : une image fixe ; seules les pupilles (SVG) sont redessinées */
+.cat{position:relative; display:block; aspect-ratio:522 / 452}
+.cat > *{position:absolute; inset:0; width:100%; height:100%}
+.cat .body{background:url("../img/pate-hero.webp") center / 100% 100% no-repeat}
+.whites{fill:var(--bg)}
+.eyes .shut{display:none}
+.eyes.blink .shut{display:inline}
+/* Collé au bord droit, coupé par l'écran et par la vague. À la souris, c'est un lien vers Modex. */
+.catlink{--cw:clamp(124px, 15vw, 248px); position:absolute; z-index:0; right:calc(var(--cw) * -.14); bottom:0; width:var(--cw); display:block; color:inherit; transform:translateY(16%); transition:transform 260ms var(--eo)}
+.catlink:focus-visible{outline:none; transform:translateY(5%)}
+/* La bulle : sa pointe vise toujours le milieu de la tête (49 % de la largeur, 30 % de la hauteur) */
+.bubble{position:absolute; right:calc(51% - 14px); bottom:calc(70% + 20px); white-space:nowrap; padding:10px 14px 11px; background:var(--ink); color:var(--bg);
+  font-size:clamp(14px, 1.05vw, 16px); line-height:1.2; letter-spacing:-.01em; rotate:-2deg;
+  opacity:0; transform:translateY(8px) scale(.94); transform-origin:100% 100%; transition:opacity 120ms ease, transform 160ms var(--eo); pointer-events:none}
+.bubble::after{content:""; position:absolute; right:14px; top:calc(100% - 1px); border-style:solid; border-width:12px 0 0 14px; border-color:var(--ink) transparent transparent transparent}
+.catlink:focus-visible .bubble{opacity:1; transform:none; outline:2px solid var(--ink); outline-offset:3px}
+@media (hover:hover){
+  .catlink:hover{transform:translateY(5%)}
+  .catlink:hover .bubble{opacity:1; transform:none; transition:opacity 160ms ease 60ms, transform 220ms var(--eo) 60ms}
+  .catlink:active{transform:translateY(8%) scale(.98)}
+}
+/* Sans survol (téléphone, tablette tactile), rien n'indique que le chat est un lien : ce n'est qu'un dessin */
+@media (hover:none){ .catlink{pointer-events:none} }
+
+/* ---------- Studio ---------- */
+.about{position:relative; z-index:1; background:var(--hl); padding-block-start:calc(var(--sec) * .8)}
+/* La vague : deux largeurs de motif dans une fenêtre qui coupe ; au défilement, le motif glisse sans couture */
+.wave{position:absolute; left:-1px; right:-1px; bottom:calc(100% - 1px); height:clamp(22px, 3.2vw, 52px); overflow:hidden; pointer-events:none}
+.wave i{position:absolute; left:0; top:0; width:200%; height:100%; will-change:transform;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 52' preserveAspectRatio='none'%3E%3Cpath fill='%23F7FF98' d='M0 52V26C120 10 240 6 360 14S600 42 720 36 960 8 1080 12 1320 42 1440 26V52Z'/%3E%3C/svg%3E") 0 100% / 50% 100% repeat-x}
+.lead{grid-column:1 / 10}
+.lead p{font-size:clamp(18px, 1.75vw, 28px); line-height:1.55; max-width:44ch; letter-spacing:-.02em; text-wrap:pretty}
+.lead p + p{margin-top:1em}
+/* Les chiffres, en parodie de bilan LinkedIn */
+.stats{grid-column:1 / -1; margin-top:calc(var(--sec) * .75)}
+.stats > p{font-size:clamp(15px, 1.1vw, 17px); letter-spacing:-.01em}
+.stats ul{list-style:none; margin:clamp(18px, 2vw, 30px) 0 0; padding:0; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:28px var(--cg)}
+.stats .n{display:block; font:400 clamp(56px, 6.8vw, 124px)/.9 var(--display); letter-spacing:-.01em; cursor:default}
+.stats .t{display:block; margin-top:10px; max-width:19ch; font-size:clamp(15px, 1.1vw, 17px); line-height:1.4; letter-spacing:-.01em}
+
+/* ---------- Modex ---------- */
+.games{align-items:center; row-gap:clamp(32px, 4vw, 56px)}
+/* L'icône de l'app : le tracé exact de Pâté, coupé à droite et en bas ; léger reflet et ombre neutres */
+.tile{grid-column:2 / 6; justify-self:start; position:relative; width:100%; max-width:340px; aspect-ratio:1; border-radius:22.5%; overflow:hidden; background:var(--icon-bg); rotate:-6deg;
+  box-shadow:0 22px 34px -22px rgba(0, 0, 0, .42)}
+.tile > *{position:absolute; inset:0; width:100%; height:100%}
+.tile .whites{fill:var(--eye)}
+.tile .body{background:url("../img/pate-icon.webp") center / 100% 100% no-repeat}
+.tile::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(120% 85% at 22% -8%, rgba(255, 255, 255, .42), rgba(255, 255, 255, .1) 42%, rgba(255, 255, 255, 0) 62%);
+  box-shadow:inset 0 2px 1px rgba(255, 255, 255, .55), inset 0 -14px 26px rgba(0, 0, 0, .14)}
+.games .b p{margin-top:clamp(14px, 1.6vw, 26px); font-size:clamp(16px, 1.2vw, 19px); line-height:1.66; max-width:47ch; letter-spacing:-.01em; text-wrap:pretty}
+.facts{list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:18px; font-size:14px}
+
+/* ---------- Contact et pied de page ---------- */
+.contact{background:var(--black); color:var(--bg); align-items:end; row-gap:clamp(22px, 3vw, 40px); padding-block-end:clamp(26px, 2.8vw, 40px); --pxc:var(--hl)}
+.contact ::selection{background:var(--hl); color:var(--ink)}
+.contact .how{color:var(--soft); font-size:14px}
+.mail{display:inline-block; margin-top:4px; font-size:clamp(20px, 2.9vw, 50px); line-height:1.15; letter-spacing:-.03em; --lsx:-.03em;
+  text-decoration:underline; text-decoration-thickness:.05em; text-underline-offset:.16em; transition:color 120ms ease}
+@media (hover:hover){ .mail:hover{color:var(--hl)} }
+.foot{grid-column:1 / -1; margin-top:var(--sec); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 28px; font-size:14px; line-height:1.4; color:var(--soft); --pxc:var(--bg)}
+.foot nav{display:flex; flex-wrap:wrap; gap:6px 22px}
+.foot a{text-decoration:none; padding:8px 0; margin:-8px 0}
+@media (hover:hover){ .foot a:hover{color:var(--bg)} }
+
+/* ---------- Téléphone : une seule colonne ---------- */
+@media (max-width:760px){
+  :root{--d1:clamp(44px, 13vw, 64px); --d2:clamp(30px, 8.4vw, 40px)}
+  .grid > *{grid-column:1 / -1}
+  .about > .wave{grid-column:auto}   /* sinon la grille la ramène entre les marges : c'était le bug de la vague sur téléphone */
+  .logo svg{width:124px}
+  .hero{min-height:min(60svh, 520px); padding-bottom:clamp(64px, 16vw, 90px)}
+  .hero h1 br{display:none}
+  .intro{max-width:min(24ch, 56%)}
+  .catlink{--cw:clamp(120px, 34vw, 150px)}
+  .bubble{white-space:normal; width:max-content; max-width:min(190px, 52vw)}
+  .stats ul{grid-template-columns:repeat(2, minmax(0, 1fr)); row-gap:32px}
+  .stats .n{font-size:clamp(44px, 12vw, 60px)}
+  .tile{width:52vw; margin-left:2vw}
+}
+/* Petit téléphone : la barre du haut garde le logo et « Contact » */
+@media (max-width:560px){ .nav a:not(.hi):not(.lang){display:none} }
+
+/* ---------- Réduire les animations ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:1ms !important; transition-delay:0s !important}
+}
