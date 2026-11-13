@@ -58,7 +58,7 @@
   // Si « Réduire les animations » (ou la souris) change en cours de route, les lettres redeviennent nettes
   for (const m of [reduce, fine]) m.addEventListener("change", () => { rest(); for (const G of glitches) settle(G); });
   // Les Moon Pixel (11 Ko) se chargent une fois la page affichée, seulement avec une souris : au premier survol, les lettres ne disparaissent pas le temps du téléchargement
-  if (pixels()) addEventListener("load", () => setTimeout(() => { for (let i = 1; i <= 4; i++) document.fonts.load('1em "Moon Pixel ' + i + '"', "a"); }, 300));
+  if (pixels() && letters.length) addEventListener("load", () => setTimeout(() => { for (let i = 1; i <= 4; i++) document.fonts.load('1em "Moon Pixel ' + i + '"', "a"); }, 300));
   addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || !pixels()) return; mx = e.clientX; my = e.clientY; if (!pend) pend = requestAnimationFrame(near); }, { passive:true });
   addEventListener("scroll", () => { if ((mx || my) && pixels() && !pend) pend = requestAnimationFrame(near); }, { passive:true });
   document.documentElement.addEventListener("pointerleave", rest);
