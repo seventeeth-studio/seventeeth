@@ -240,10 +240,23 @@ h2{font-size:var(--d2); line-height:1; text-wrap:balance}
   .doc-body{font-size:16.5px}
 }
 
-/* ---------- Page 404 : bilingue, Pâté cherche avec vous ---------- */
-.lost{--cw:clamp(150px, 19vw, 300px); position:relative; overflow:hidden; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--cg); align-content:start; row-gap:clamp(32px, 4.4vw, 72px);
-  min-height:clamp(520px, 74svh, 900px); padding:clamp(28px, 4vw, 64px) var(--g) calc(var(--cw) * .8 + 32px)}
-.lost h1{grid-column:1 / -1; font-size:var(--d1); line-height:.92}
+/* ---------- Page 404 : bilingue, un 404 géant qui se dérègle en pixels, Pâté cherche avec vous ---------- */
+.lost{--cw:clamp(150px, 17vw, 280px); --gap:clamp(28px, 3.4vw, 56px); position:relative; overflow:hidden; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--cg); align-content:start; row-gap:var(--gap);
+  min-height:clamp(520px, 74svh, 900px); padding:clamp(8px, 1.4vw, 24px) var(--g) calc(var(--cw) * .8 + 32px)}
+.lost h1{grid-column:1 / -1; font-size:var(--d2); line-height:1}
+/* Le 404 : aussi large que la page (les trois chiffres font 2,17 em), sans dépasser les trois quarts de la hauteur de l'écran.
+   Ses chiffres passent en Moon Pixel par rafales (voir site.js) ; chacun garde la largeur de sa version nette. */
+.four{display:block; width:fit-content; margin-left:-.012em; font-size:min(calc((100vw - 2 * var(--g)) / 2.2), 72svh); line-height:.8; cursor:default}
+.lost-say{display:block; margin-top:var(--gap)}
+/* Ordinateur : la phrase en colonnes 1 à 6, les textes à côté, à partir de la colonne 7 (le titre partage la grille de la page) */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:761px){
+    .lost h1{grid-row:1 / span 2; display:grid; grid-template-columns:subgrid; grid-template-rows:subgrid}
+    .four{grid-column:1 / -1}
+    .lost-say{grid-column:1 / 7; margin-top:0}
+    .lost-txt{grid-row:2}
+  }
+}
 .lost-txt{grid-column:7 / -1; font-size:clamp(16px, 1.2vw, 19px); line-height:1.66; letter-spacing:-.01em}
 .lost-txt p{max-width:47ch; text-wrap:pretty}
 .lost-txt p + p{margin-top:.6em}
