@@ -181,3 +181,74 @@ h2{font-size:var(--d2); line-height:1; text-wrap:balance}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:1ms !important; transition-delay:0s !important}
 }
+
+/* ==========================================================================
+   Pages de texte (OPS-74) : pages légales du studio et de Modex, page 404.
+   Un seul modèle : le titre en grand sur toute la largeur, puis chaque partie
+   sur une ligne de la grille, son titre en colonnes 1 à 6, son texte à partir de la colonne 7.
+   ========================================================================== */
+.doc{padding:clamp(28px, 4vw, 64px) var(--g) var(--sec)}
+.doc-head,.doc-sec{display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--cg)}
+.doc-head{row-gap:clamp(22px, 3vw, 40px); padding-bottom:calc(var(--sec) * .6)}
+.doc-head h1{grid-column:1 / -1; font-size:var(--d1); line-height:.92; text-wrap:balance; overflow-wrap:break-word}
+.doc-meta{grid-column:7 / -1; font-size:14px; line-height:1.4}
+.doc-lead{grid-column:7 / -1; font-size:clamp(18px, 1.75vw, 28px); line-height:1.55; max-width:44ch; letter-spacing:-.02em; text-wrap:pretty}
+/* Chaque partie : un trait fin en haut, comme une page de registre */
+.doc-sec{border-top:1px solid var(--ink); padding-block:clamp(22px, 2.4vw, 36px) clamp(40px, 4.4vw, 72px)}
+.doc-sec h2{grid-column:1 / 7; padding-right:var(--cg); overflow-wrap:break-word}
+.doc-body{grid-column:7 / -1; min-width:0; font-size:clamp(16px, 1.2vw, 19px); line-height:1.66; letter-spacing:-.01em; overflow-wrap:break-word}
+.doc-body > * + *{margin-top:1em}
+.doc-body p,.doc-body li{max-width:47ch; text-wrap:pretty}
+.doc-body h3{margin:1.9em 0 0; font:400 clamp(18px, 1.75vw, 28px)/1.2 var(--display); letter-spacing:-.01em}
+.doc-body h3 + *{margin-top:.6em}
+.doc-body ul{padding-left:1.3em; list-style:square}
+.doc-body li + li{margin-top:.45em}
+.doc-body a{text-decoration-thickness:1.5px; text-underline-offset:4px}
+@media (hover:hover){ .doc-body a:hover{background:var(--hl)} }
+/* Les tableaux (politique de confidentialité de Modex) */
+.doc-body table{width:100%; border-collapse:collapse; font-size:clamp(14px, 1vw, 16.5px); line-height:1.5}
+.doc-body th,.doc-body td{padding:12px var(--cg) 12px 0; text-align:left; vertical-align:top; border-top:1px solid var(--ink)}
+.doc-body th{font-weight:400; padding-top:0; border-top:0}
+.doc-body th:last-child,.doc-body td:last-child{padding-right:0}
+/* La note de fin (pages Modex) : petit texte, sans faux italique (Fragment Mono n'en a pas) */
+.doc-note{font-size:14px; line-height:1.5}
+.doc-note em{font-style:normal}
+/* Le pied de page : le même que l'accueil, sur une bande noire */
+.doc-foot{margin-top:0; padding:clamp(26px, 2.8vw, 40px) var(--g); background:var(--black)}
+.doc-foot ::selection{background:var(--hl); color:var(--ink)}
+.doc-foot [aria-current]{color:var(--bg)}
+/* Ordinateur : le titre de la partie reste visible pendant qu'on lit sa colonne */
+@media (min-width:761px){ .doc-sec h2{position:sticky; top:var(--g); align-self:start} }
+/* Tablette et téléphone : chaque ligne de tableau se lit en bloc, le nom de la colonne au-dessus de chaque valeur */
+@media (max-width:1100px){
+  .doc-body table,.doc-body tbody,.doc-body tr,.doc-body td{display:block}
+  .doc-body thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+  .doc-body tr{padding:12px 0 14px; border-top:1px solid var(--ink)}
+  .doc-body td{padding:0; border:0}
+  .doc-body td + td{margin-top:10px}
+  .doc-body td::before{content:attr(data-th); display:block; font-family:var(--display); font-size:1.15em; line-height:1.3}
+}
+@media (max-width:760px){
+  .doc-head > *,.doc-sec > *{grid-column:1 / -1}
+  .doc-sec{row-gap:18px}
+  .doc-sec h2{grid-column:1 / -1; padding-right:0}
+  .doc-body{font-size:16.5px}
+}
+
+/* ---------- Page 404 : bilingue, Pâté cherche avec vous ---------- */
+.lost{--cw:clamp(150px, 19vw, 300px); position:relative; overflow:hidden; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--cg); align-content:start; row-gap:clamp(32px, 4.4vw, 72px);
+  min-height:clamp(520px, 74svh, 900px); padding:clamp(28px, 4vw, 64px) var(--g) calc(var(--cw) * .8 + 32px)}
+.lost h1{grid-column:1 / -1; font-size:var(--d1); line-height:.92}
+.lost-txt{grid-column:7 / -1; font-size:clamp(16px, 1.2vw, 19px); line-height:1.66; letter-spacing:-.01em}
+.lost-txt p{max-width:47ch; text-wrap:pretty}
+.lost-txt p + p{margin-top:.6em}
+.lost-txt div + div{margin-top:2em}
+.lost-txt a{text-decoration-thickness:1.5px; text-underline-offset:4px}
+@media (hover:hover){ .lost-txt a:hover{background:var(--hl)} }
+/* Pâté dépasse du pied de page noir, en bas à gauche, sous le titre ; ce n'est qu'un dessin */
+.lost-cat{position:absolute; left:var(--g); bottom:0; width:var(--cw); transform:translateY(16%); pointer-events:none}
+@media (max-width:760px){
+  .lost{--cw:clamp(130px, 38vw, 170px)}
+  .lost > *{grid-column:1 / -1}
+  .lost-cat{left:auto; right:calc(var(--cw) * -.1)}
+}
