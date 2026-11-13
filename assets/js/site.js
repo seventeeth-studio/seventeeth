@@ -23,8 +23,12 @@
     }
   }
   for (const t of $$(".pxt")){
-    if (!t.hasAttribute("aria-label")) t.setAttribute("aria-label", t.textContent.trim().replace(/\s+/g, " "));
+    // Les lettres découpées sont cachées aux lecteurs d'écran : ils lisent à la place une copie du texte, cachée à l'écran
+    // (un aria-label sur un <span> n'est pas lu de façon fiable).
+    const said = t.getAttribute("aria-label") || t.textContent.trim().replace(/\s+/g, " ");
+    t.removeAttribute("aria-label");
     split(t, t);
+    const v = document.createElement("span"); v.className = "vh"; v.textContent = said; t.append(v);
   }
   const setG = (L, g) => { if (L.g !== g){ L.g = g; L.el.className = g ? "l g" + g : "l"; } };
   function rest(){ for (const L of letters) setG(L, 0); }

@@ -74,8 +74,7 @@ h2{font-size:var(--d2); line-height:1; text-wrap:balance}
 .logo svg{width:clamp(120px, 10.5vw, 168px); height:auto}
 .nav{display:flex; align-items:center; gap:clamp(16px, 2.4vw, 38px); font-size:clamp(14.5px, 1.05vw, 16.5px); line-height:1}
 .nav a{position:relative; text-decoration:none; padding:15px 0}
-/* Zones de toucher de 44 px au moins, sans changer le dessin : « FR » (trop étroit) et « Contact » (le surligneur ne grandit pas) */
-.nav .lang::before{content:""; position:absolute; inset:0 -14px}
+/* « Contact » : zone de toucher de 44 px au moins, sans agrandir le surligneur (pour « FR / EN », voir « Bascule de langue ») */
 .nav .hi::before{content:""; position:absolute; inset:-6px 0}
 /* « Contact » : le même coup de surligneur que « play games. », sans arrondi */
 .nav .hi{padding:9px .5em; margin-right:-.5em; background:linear-gradient(transparent 12%, var(--hl) 12%, var(--hl) 88%, transparent 88%); transition:transform 160ms var(--eo)}
