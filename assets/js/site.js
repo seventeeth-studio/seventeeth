@@ -47,6 +47,10 @@
     }
   }
   const pixels = () => fine.matches && !reduce.matches;
+  // Si « Réduire les animations » (ou la souris) change en cours de route, les lettres redeviennent nettes
+  for (const m of [reduce, fine]) m.addEventListener("change", rest);
+  // Les Moon Pixel (11 Ko) se chargent une fois la page affichée, seulement avec une souris : au premier survol, les lettres ne disparaissent pas le temps du téléchargement
+  if (pixels()) addEventListener("load", () => setTimeout(() => { for (let i = 1; i <= 4; i++) document.fonts.load('1em "Moon Pixel ' + i + '"', "a"); }, 300));
   addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || !pixels()) return; mx = e.clientX; my = e.clientY; if (!pend) pend = requestAnimationFrame(near); }, { passive:true });
   addEventListener("scroll", () => { if ((mx || my) && pixels() && !pend) pend = requestAnimationFrame(near); }, { passive:true });
   document.documentElement.addEventListener("pointerleave", rest);
@@ -90,12 +94,22 @@
     addEventListener("pointermove", moved, { passive:true });
     addEventListener("pointerdown", moved, { passive:true });
     addEventListener("scroll", () => { if (last) aim(last[0], last[1]); }, { passive:true });
-    // Il cligne de temps en temps (pas si l'onglet est caché, ni avec « Réduire les animations »)
-    (function blink(){
-      setTimeout(() => {
-        if (!document.hidden && !reduce.matches){ for (const c of cats) c.svg.classList.add("blink"); setTimeout(() => { for (const c of cats) c.svg.classList.remove("blink"); }, 110); }
+    // Il cligne de temps en temps, seulement si un chat est à l'écran, l'onglet visible et les animations permises : sinon la minuterie s'arrête
+    const seen = new Set(); let bt = 0;
+    const blink = () => {
+      clearTimeout(bt); bt = 0;
+      if (document.hidden || reduce.matches || !seen.size) return;
+      bt = setTimeout(() => {
+        for (const c of cats) c.svg.classList.add("blink");
+        setTimeout(() => { for (const c of cats) c.svg.classList.remove("blink"); }, 110);
         blink();
       }, 2600 + Math.random() * 3800);
-    })();
+    };
+    if ("IntersectionObserver" in window){
+      const io = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); blink(); });
+      for (const c of cats) io.observe(c.svg);
+    } else seen.add(cats[0].svg);
+    document.addEventListener("visibilitychange", blink);
+    reduce.addEventListener("change", blink);
   }
 })();
