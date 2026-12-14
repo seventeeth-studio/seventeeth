@@ -20,4 +20,18 @@
   <url><loc>https://seventeeth.com/modex/legal.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://seventeeth.com/modex/privacy.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://seventeeth.com/modex/terms.html</loc><lastmod>2026-11-14</lastmod></url>
+  <url>
+    <loc>https://seventeeth.com/modex/support.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seventeeth.com/modex/support.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seventeeth.com/modex/en/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seventeeth.com/modex/en/support.html"/>
+  </url>
+  <url>
+    <loc>https://seventeeth.com/modex/en/support.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://seventeeth.com/modex/support.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seventeeth.com/modex/en/support.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seventeeth.com/modex/en/support.html"/>
+  </url>
 </urlset>
