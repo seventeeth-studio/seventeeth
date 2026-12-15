@@ -30,90 +30,117 @@
 <main id="content" class="doc">
   <header class="doc-head">
     <h1>Politique de confidentialité</h1>
-    <p class="doc-meta">Dernière mise à jour : 13/08/2026</p>
+    <p class="doc-lead">Modex ne vous demande ni compte, ni nom, ni adresse e-mail, et votre partie est gardée sur votre iPhone et dans votre iCloud, pas chez nous. Pour faire fonctionner le jeu, comprendre comment il est joué et vous proposer les vidéos que vous choisissez de regarder, Modex utilise des services de Google et d'Apple. Cette page dit ce qu'ils reçoivent, pourquoi, combien de temps c'est gardé et comment le faire effacer.</p>
+    <p class="doc-meta">Dernière mise à jour&nbsp;: 15 décembre 2026</p>
   </header>
 
   <section class="doc-sec">
-    <h2>1. Éditeur de l'application</h2>
+    <h2>1. Qui sommes-nous</h2>
     <div class="doc-body">
-      <p>L'application <strong>Modex</strong> est éditée par :</p>
-      <p>
-        <strong>Seventeeth</strong><br>
-        SASU au capital social de 1 000 €<br>
-        SIRET : 102 564 309 00015<br>
-        Siège social : 200 rue de la Croix Nivert, 75015 Paris<br>
-        Email de contact : <a href="mailto:privacy@seventeeth.com">privacy@seventeeth.com</a>
-      </p>
+      <p>Modex est édité par Seventeeth, SASU au capital de 1 000 €, SIRET 102 564 309 00015, dont le siège est au 200 rue de la Croix Nivert, 75015 Paris. Seventeeth est responsable des traitements décrits ici. Pour toute question sur vos données&nbsp;: <a href="mailto:privacy@seventeeth.com">privacy@seventeeth.com</a>.</p>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2>2. Données collectées</h2>
+    <h2>2. Données traitées</h2>
     <div class="doc-body">
-      <p>Dans le cadre de l'utilisation de Modex, les données suivantes peuvent être collectées :</p>
+      <h3>2.1 Votre partie&nbsp;: sur votre iPhone et dans votre iCloud</h3>
+      <p>Votre partie est enregistrée sur votre iPhone&nbsp;: mots trouvés, chapitres, mots rares dénichés, monnaies du jeu (boîtes de pâtée, timbres, clés), vies, aides achetées, parties du Mot du jour, achats crédités (produit, date et numéro de transaction d'Apple), colis cadeaux ouverts, mots que vous avez signalés, ainsi que des identifiants techniques tirés au hasard (identifiant de la partie, de l'iPhone et de l'installation de l'app).</p>
+      <p>Si iCloud est activé sur votre iPhone, une copie de cette partie est enregistrée dans le stockage iCloud de votre compte Apple, ce qui vous permet de la retrouver en réinstallant Modex ou sur un autre appareil connecté au même compte. Cette copie est conservée par Apple, selon ses propres conditions, et Seventeeth n'y a pas accès. Sans iCloud, la partie reste seulement sur votre iPhone.</p>
 
-      <h3>2.1 Données collectées automatiquement</h3>
+      <h3>2.2 Votre numéro de joueur</h3>
+      <p>Une fois votre iPhone connecté à internet, Modex vous attribue un numéro de joueur tiré au hasard, grâce à la connexion anonyme de Firebase Authentication (Google). Ce numéro ne dit rien de vous et ne nous permet pas de savoir qui vous êtes, mais c'est un identifiant pseudonyme, donc une donnée personnelle au sens du RGPD. Il sert à lire vos colis cadeaux, à accompagner vos signalements de mots, vos statistiques et vos rapports de plantage (voir 2.4), et à retrouver vos données quand vous nous écrivez. Vous le trouvez dans Modex&nbsp;: Réglages › Compte › «&nbsp;Mon numéro de joueur&nbsp;».</p>
 
-      <p><strong>Via Firebase Analytics (Google LLC) :</strong></p>
+      <h3>2.3 Fonctionnement du jeu</h3>
+      <p>Pour fonctionner, Modex échange avec des services de Google&nbsp;:</p>
       <ul>
-        <li>Données d'utilisation de l'application (sessions, événements de jeu, progression)</li>
-        <li>Identifiant anonyme de l'appareil</li>
-        <li>Modèle d'appareil, version iOS, langue du système</li>
-        <li>Données de performance et de stabilité de l'application</li>
+        <li><strong>Contenus du jeu</strong> (Firebase Firestore)&nbsp;: les mots, les mots rares et les mots du jour sont téléchargés depuis nos serveurs.</li>
+        <li><strong>Réglages du jeu</strong> (Firebase Remote Config)&nbsp;: prix, récompenses et autres réglages, téléchargés avec un identifiant d'installation technique de Firebase.</li>
+        <li><strong>Vérification de l'app</strong> (Firebase App Check)&nbsp;: chaque demande à nos serveurs porte une preuve fournie par Apple (App Attest ou DeviceCheck), qui sert à vérifier qu'elle vient bien de l'application Modex.</li>
+        <li><strong>Heure de référence</strong>&nbsp;: Modex lit l'heure d'un serveur de Google, sans envoyer de donnée de jeu, pour que les vies, le Mot du jour et les vidéos gratuites ne dépendent pas de l'heure réglée sur l'iPhone.</li>
+        <li><strong>Colis cadeaux</strong>&nbsp;: Modex lit le document qui porte votre numéro de joueur, s'il existe. Il contient seulement les cadeaux que nous vous avons envoyés (boîtes de pâtée, timbres, clés) et leur date d'envoi, et chaque joueur ne peut lire que le sien.</li>
       </ul>
+      <p>Comme toute connexion à internet, ces échanges transmettent à Google votre adresse IP et des informations techniques sur l'appareil.</p>
 
-      <p><strong>Via Firebase Firestore (Google LLC) :</strong></p>
+      <h3>2.4 Statistiques de jeu et rapports de plantage</h3>
+      <p>Modex envoie&nbsp;:</p>
       <ul>
-        <li>Progression dans le jeu (chapitres complétés, mots trouvés)</li>
-        <li>État de la partie (vies, monnaie virtuelle, niveaux débloqués)</li>
-        <li>Date et heure des sessions</li>
+        <li><strong>des statistiques de jeu</strong>, via Google Analytics for Firebase&nbsp;: écrans vus, mots commencés, trouvés ou manqués (numéro et orthographe du mot, chapitre), aides utilisées, monnaies du jeu gagnées et dépensées (et, pour un achat, le produit acheté), vidéos demandées, vues ou indisponibles, parties du Mot du jour, vies perdues ou rechargées, étapes du tutoriel, soldes et chapitre atteint, achats remboursés (le produit seulement). Firebase y ajoute des données techniques&nbsp;: modèle d'appareil, version d'iOS, langue, pays, région et ville approximatifs (déduits de l'adresse IP), version de l'app, sessions, identifiant d'installation&nbsp;;</li>
+        <li><strong>des rapports de plantage</strong>, via Firebase Crashlytics&nbsp;: l'état technique de l'app au moment d'un plantage ou d'une erreur (trace d'exécution, modèle d'appareil, version d'iOS, mémoire et espace disponibles, identifiant d'installation).</li>
       </ul>
+      <p>Votre numéro de joueur les accompagne, ce qui nous permet de retrouver et d'effacer vos données si vous nous le demandez. Ils n'utilisent pas l'identifiant publicitaire d'Apple (IDFA) et ne servent jamais à la publicité.</p>
+      <p>Quand ils partent dépend de l'endroit où vous jouez&nbsp;:</p>
+      <ul>
+        <li><strong>En Europe</strong> (Espace économique européen, Royaume-Uni et Suisse)&nbsp;: seulement si vous les acceptez dans la fenêtre de consentement de Google, qui s'affiche au premier lancement. Tant que vous n'avez pas répondu, rien ne part, et si vous refusez, rien ne part et les rapports de plantage en attente sur votre iPhone sont effacés. Vous pouvez changer d'avis à tout moment dans Modex&nbsp;: Réglages › «&nbsp;Préférences pub&nbsp;».</li>
+        <li><strong>Ailleurs</strong>&nbsp;: ils partent par défaut, au titre de notre intérêt légitime à corriger les plantages et à améliorer le jeu. Vous pouvez vous y opposer en nous écrivant à <a href="mailto:privacy@seventeeth.com">privacy@seventeeth.com</a> avec votre numéro de joueur, et nous effaçons alors les données liées à ce numéro (voir 6). Modex n'a pas de réglage pour couper cet envoi&nbsp;: si vous continuez à jouer, de nouvelles statistiques peuvent partir.</li>
+        <li><strong>Dans les versions de test (TestFlight)</strong>&nbsp;: ils partent pour tous les testeurs, quelle que soit leur réponse dans la fenêtre de Google, ce dont ils sont prévenus dans l'invitation au test.</li>
+      </ul>
+      <p>Le réglage «&nbsp;Suivi&nbsp;» de l'iPhone ne concerne que la publicité (l'IDFA, voir 2.5), pas ces statistiques ni ces rapports.</p>
 
-      <p><strong>Via Google AdMob (Google LLC) :</strong></p>
-      <ul>
-        <li>Données techniques nécessaires à l'affichage de publicités <strong>non-personnalisées</strong> (adresse IP, informations sur l'appareil, données de performance publicitaire)</li>
-        <li>Modex n'affiche que des publicités non-personnalisées : aucun identifiant publicitaire (IDFA) n'est collecté à des fins de ciblage cross-app</li>
-        <li>Un consentement est néanmoins recueilli via une bannière de consentement certifiée (Google User Messaging Platform — UMP), conformément aux exigences RGPD applicables même aux publicités non-personnalisées</li>
-        <li>La liste détaillée des partenaires publicitaires est accessible à tout moment depuis cette bannière de consentement</li>
-      </ul>
+      <h3>2.5 Publicités (Google AdMob)</h3>
+      <p>Modex n'affiche que des vidéos récompensées, et seulement quand vous touchez un bouton pour en regarder une (recharger vos vies, gagner des boîtes de pâtée, rattraper ou prolonger un Mot du jour). Aucune publicité ne s'impose pendant le jeu.</p>
+      <p>Pour fournir ces vidéos, Google AdMob et ses partenaires publicitaires traitent notamment votre adresse IP (et la localisation approximative qui s'en déduit), des informations sur l'appareil, vos interactions avec les publicités et, si vous l'autorisez, l'identifiant publicitaire de votre iPhone (IDFA).</p>
+      <p>Les publicités ne sont <strong>personnalisées</strong> que si vous l'acceptez&nbsp;: en Europe, dans la fenêtre de consentement de Google, qui donne aussi la liste des partenaires publicitaires, et partout, dans la demande d'Apple «&nbsp;Autoriser l'app à suivre vos activités&nbsp;». Google et ses partenaires peuvent alors utiliser vos données pour choisir les publicités qui vous sont montrées. Sinon, les publicités ne sont pas personnalisées. Si vous refusez les publicités dans la fenêtre de Google, les vidéos peuvent ne plus être disponibles.</p>
+      <p>Pour changer vos choix&nbsp;: en Europe, dans Modex, Réglages › «&nbsp;Préférences pub&nbsp;»&nbsp;; pour le suivi, dans les réglages de votre iPhone, Confidentialité et sécurité › Suivi.</p>
 
-      <h3>2.2 Données non collectées</h3>
-      <p>Modex <strong>ne collecte pas</strong> :</p>
-      <ul>
-        <li>De nom, prénom ou adresse email</li>
-        <li>De mot de passe (aucun compte utilisateur)</li>
-        <li>De données de localisation précise</li>
-        <li>De données de paiement (aucun achat intégré n'est actif dans l'application à ce jour)</li>
-      </ul>
+      <h3>2.6 Signalement d'un mot</h3>
+      <p>Quand vous signalez un mot, Modex envoie le mot concerné (numéro et orthographe), la raison choisie, votre commentaire s'il y en a un (300 caractères au plus), la version de l'app, la date et votre numéro de joueur s'il vous a déjà été attribué. Le signalement est enregistré dans notre base Firestore, et seul Seventeeth le lit, pour corriger le jeu. Merci de ne pas écrire d'informations personnelles dans le commentaire.</p>
+
+      <h3>2.7 Achats intégrés</h3>
+      <p>Les achats se font par l'App Store&nbsp;: Apple traite le paiement, et Seventeeth ne reçoit ni votre nom, ni votre adresse e-mail, ni vos coordonnées bancaires. Modex reçoit d'Apple, sur votre iPhone, les informations de la transaction (produit, numéro de transaction, validité, remboursement éventuel) pour créditer votre achat une seule fois, et les garde dans votre partie (voir 2.1). Le produit acheté figure aussi dans les statistiques (voir 2.4).</p>
+
+      <h3>2.8 Quand vous nous écrivez</h3>
+      <p>Si vous nous écrivez, nous recevons votre adresse e-mail et le contenu de votre message. Depuis Modex (Réglages › «&nbsp;Nous écrire&nbsp;»), l'e-mail est préparé avec votre numéro de joueur dans l'objet, pour que nous puissions vous aider.</p>
+      <p>Modex ne collecte pas votre nom, votre numéro de téléphone, votre adresse postale, votre date de naissance, vos contacts, vos photos ni votre localisation précise, et il n'y a ni compte ni mot de passe.</p>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2>3. Finalités du traitement</h2>
+    <h2>3. Pourquoi, et sur quelle base</h2>
     <div class="doc-body">
       <table>
         <thead>
           <tr>
-            <th>Donnée</th>
-            <th>Finalité</th>
+            <th>Traitement</th>
+            <th>Pourquoi</th>
             <th>Base légale</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td data-th="Donnée">Données Firebase Analytics</td>
-            <td data-th="Finalité">Mesure d'audience agrégée et anonyme, amélioration du produit (aucune identification individuelle)</td>
+            <td data-th="Traitement">Partie sur l'iPhone et dans iCloud, numéro de joueur, contenus et réglages du jeu, heure de référence, colis cadeaux</td>
+            <td data-th="Pourquoi">Faire fonctionner le jeu et vous permettre de retrouver votre partie</td>
+            <td data-th="Base légale">Exécution du contrat (nos CGU)</td>
+          </tr>
+          <tr>
+            <td data-th="Traitement">App Check</td>
+            <td data-th="Pourquoi">Protéger nos serveurs contre les abus</td>
             <td data-th="Base légale">Intérêt légitime</td>
           </tr>
           <tr>
-            <td data-th="Donnée">Données Firebase Firestore</td>
-            <td data-th="Finalité">Sauvegarde et synchronisation de la progression</td>
-            <td data-th="Base légale">Exécution du service</td>
+            <td data-th="Traitement">Statistiques de jeu et rapports de plantage</td>
+            <td data-th="Pourquoi">Corriger les plantages, comprendre comment le jeu est joué, l'équilibrer</td>
+            <td data-th="Base légale">En Europe&nbsp;: votre consentement. Ailleurs&nbsp;: intérêt légitime</td>
           </tr>
           <tr>
-            <td data-th="Donnée">Données techniques AdMob</td>
-            <td data-th="Finalité">Affichage de publicités récompensées non-personnalisées</td>
-            <td data-th="Base légale">Consentement (recueilli via UMP, requis en UE même pour du non-personnalisé)</td>
+            <td data-th="Traitement">Publicités récompensées</td>
+            <td data-th="Pourquoi">Financer le jeu gratuit et vous offrir une récompense</td>
+            <td data-th="Base légale">Publicités personnalisées&nbsp;: votre consentement. Non personnalisées&nbsp;: intérêt légitime</td>
+          </tr>
+          <tr>
+            <td data-th="Traitement">Signalements de mots</td>
+            <td data-th="Pourquoi">Corriger les mots et les définitions</td>
+            <td data-th="Base légale">Intérêt légitime</td>
+          </tr>
+          <tr>
+            <td data-th="Traitement">Achats intégrés</td>
+            <td data-th="Pourquoi">Livrer vos achats une seule fois et tenir compte des remboursements</td>
+            <td data-th="Base légale">Exécution du contrat</td>
+          </tr>
+          <tr>
+            <td data-th="Traitement">Messages à l'assistance</td>
+            <td data-th="Pourquoi">Vous répondre</td>
+            <td data-th="Base légale">Intérêt légitime</td>
           </tr>
         </tbody>
       </table>
@@ -121,46 +148,55 @@
   </section>
 
   <section class="doc-sec">
-    <h2>4. Durée de conservation</h2>
+    <h2>4. Combien de temps</h2>
     <div class="doc-body">
-      <ul>
-        <li><strong>Données de progression (Firestore)</strong> : conservées tant que l'application est installée, supprimées sur demande</li>
-        <li><strong>Données analytiques (Firebase Analytics)</strong> : conservées 14 mois, conformément à la politique de Google</li>
-        <li><strong>Données publicitaires (AdMob)</strong> : conservées selon la politique de Google AdMob</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="doc-sec">
-    <h2>5. Transferts hors Union européenne</h2>
-    <div class="doc-body">
-      <p>Les services Firebase et AdMob sont opérés par <strong>Google LLC</strong>, dont les serveurs sont situés aux États-Unis. Ces transferts sont encadrés par les <strong>Clauses Contractuelles Types (CCT)</strong> approuvées par la Commission européenne, conformément au RGPD.</p>
-      <p>Pour plus d'informations : <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politique de confidentialité de Google</a></p>
-    </div>
-  </section>
-
-  <section class="doc-sec">
-    <h2>6. Partage des données avec des tiers</h2>
-    <div class="doc-body">
-      <p>Modex ne vend pas vos données personnelles. Les données sont partagées uniquement avec :</p>
       <table>
         <thead>
           <tr>
-            <th>Tiers</th>
-            <th>Rôle</th>
-            <th>Politique de confidentialité</th>
+            <th>Donnée</th>
+            <th>Durée</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td data-th="Tiers">Google LLC (Firebase)</td>
-            <td data-th="Rôle">Hébergement, analytics</td>
-            <td data-th="Politique de confidentialité"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
+            <td data-th="Donnée">Votre partie</td>
+            <td data-th="Durée">Sur votre iPhone, jusqu'à ce que vous supprimiez l'app ou effaciez la sauvegarde&nbsp;; dans votre iCloud, jusqu'à ce que vous effaciez la sauvegarde depuis Modex (supprimer l'app ne l'efface pas, c'est ce qui vous permet de la retrouver)</td>
           </tr>
           <tr>
-            <td data-th="Tiers">Google LLC (AdMob)</td>
-            <td data-th="Rôle">Publicité intégrée</td>
-            <td data-th="Politique de confidentialité"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
+            <td data-th="Donnée">Statistiques de jeu (Google Analytics)</td>
+            <td data-th="Durée">14 mois</td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">Copie des statistiques dans notre base d'analyse (Google BigQuery)</td>
+            <td data-th="Durée">14 mois</td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">Rapports de plantage</td>
+            <td data-th="Durée">90 jours</td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">Numéro de joueur</td>
+            <td data-th="Durée">Tant qu'il sert, jusqu'à une demande d'effacement</td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">Colis cadeaux</td>
+            <td data-th="Durée">Tant que le numéro de joueur existe</td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">Signalements de mots</td>
+            <td data-th="Durée">3 ans</td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">E-mails à l'assistance</td>
+            <td data-th="Durée">3 ans après le dernier échange</td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">Données publicitaires</td>
+            <td data-th="Durée">Selon les <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">règles de conservation de Google</a></td>
+          </tr>
+          <tr>
+            <td data-th="Donnée">Identifiants techniques de Firebase (installation, jetons App Check)</td>
+            <td data-th="Durée">Selon les <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">règles de Firebase</a>&nbsp;; un jeton App Check est valable 7 jours au plus</td>
           </tr>
         </tbody>
       </table>
@@ -168,79 +204,90 @@
   </section>
 
   <section class="doc-sec">
-    <h2>6bis. Réclamation auprès de la CNIL</h2>
+    <h2>5. Avec qui, et où</h2>
     <div class="doc-body">
-      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la <strong>Commission Nationale de l'Informatique et des Libertés (CNIL)</strong> : <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a></p>
+      <p>Modex ne vend pas vos données personnelles. Elles ne sont partagées qu'avec&nbsp;:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Qui</th>
+            <th>Pour quoi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-th="Qui">Google LLC (Firebase&nbsp;: Authentication, Firestore, Remote Config, App Check, Analytics, Crashlytics&nbsp;; Google BigQuery)</td>
+            <td data-th="Pour quoi">Hébergement, fonctionnement du jeu, statistiques et rapports de plantage</td>
+          </tr>
+          <tr>
+            <td data-th="Qui">Google LLC (AdMob) et ses partenaires publicitaires (liste dans la fenêtre de consentement de Google)</td>
+            <td data-th="Pour quoi">Publicités récompensées</td>
+          </tr>
+          <tr>
+            <td data-th="Qui">Google LLC (Google Workspace)</td>
+            <td data-th="Pour quoi">Messagerie de l'assistance</td>
+          </tr>
+          <tr>
+            <td data-th="Qui">Apple</td>
+            <td data-th="Pour quoi">App Store, paiement des achats, stockage iCloud de votre partie, preuve d'authenticité de l'app (App Attest, DeviceCheck)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Google LLC est établie aux États-Unis, où vos données peuvent donc être traitées. Ces transferts sont encadrés par le cadre de protection des données UE-États-Unis (Data Privacy Framework), auquel Google LLC a adhéré. Pour en savoir plus&nbsp;: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Règles de confidentialité de Google</a>, <a href="https://www.apple.com/fr/legal/privacy/" target="_blank" rel="noopener">Confidentialité chez Apple</a>.</p>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2>7. Vos droits (RGPD)</h2>
+    <h2>6. Vos droits, et comment effacer vos données</h2>
     <div class="doc-body">
-      <p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :</p>
-      <ul>
-        <li><strong>Droit d'accès</strong> : obtenir une copie de vos données</li>
-        <li><strong>Droit de rectification</strong> : corriger des données inexactes</li>
-        <li><strong>Droit à l'effacement</strong> : demander la suppression de vos données</li>
-        <li><strong>Droit à la portabilité</strong> : recevoir vos données dans un format structuré</li>
-        <li><strong>Droit à la limitation du traitement</strong> : demander que le traitement de vos données soit restreint dans les cas prévus par la loi</li>
-        <li><strong>Droit d'opposition</strong> : vous opposer au traitement de vos données à des fins publicitaires</li>
-        <li><strong>Droit de retrait du consentement</strong> : retirer à tout moment votre consentement via la bannière de gestion des préférences publicitaires (accessible depuis les réglages de l'application)</li>
-        <li><strong>Directives concernant vos données après votre décès</strong> : conformément à l'article 85 de la loi Informatique et Libertés, vous pouvez définir des directives relatives à la conservation, l'effacement et la communication de vos données après votre décès</li>
-      </ul>
-      <p>Pour exercer vos droits, contactez-nous à : <a href="mailto:privacy@seventeeth.com"><strong>privacy@seventeeth.com</strong></a></p>
+      <p>Vous pouvez à tout moment demander l'accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation de leur traitement, vous opposer à un traitement fondé sur notre intérêt légitime, retirer votre consentement et définir des directives sur le sort de vos données après votre décès.</p>
+      <p><strong>Effacer votre partie vous-même</strong>&nbsp;: dans Modex, Réglages › Compte › «&nbsp;Effacer la sauvegarde&nbsp;», avec une connexion à internet. La partie est effacée sur votre iPhone et dans votre iCloud, donc sur tous les appareils connectés au même compte iCloud, sans retour possible. Cet effacement ne touche pas ce qui est déjà chez Google (statistiques, signalements, colis), ni votre numéro de joueur, qui reste le même. Les colis déjà ouverts restent notés dans votre partie, pour ne pas être rouverts.</p>
+      <p><strong>Faire effacer vos données chez Google</strong>, ou exercer un autre droit&nbsp;: écrivez à <a href="mailto:privacy@seventeeth.com">privacy@seventeeth.com</a> en joignant votre numéro de joueur (Réglages › Compte › «&nbsp;Mon numéro de joueur&nbsp;» › «&nbsp;Copier&nbsp;»). Comme nous ne savons pas qui vous êtes, ce numéro est le seul moyen de retrouver vos données, alors gardez-le pour vous. Nous vous répondons sous un mois et effaçons les statistiques liées à ce numéro, votre numéro de joueur, vos signalements et vos colis. Les rapports de plantage s'effacent seuls au bout de 90 jours, et vos achats restent dans votre historique App Store, qui dépend d'Apple.</p>
+      <p><strong>Retirer votre consentement</strong>&nbsp;: en Europe, dans Modex, Réglages › «&nbsp;Préférences pub&nbsp;»&nbsp;; pour le suivi publicitaire, dans les réglages de votre iPhone, Confidentialité et sécurité › Suivi.</p>
+      <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la CNIL&nbsp;: <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</p>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2>7bis. Décision automatisée et profilage</h2>
+    <h2>7. Sécurité</h2>
     <div class="doc-body">
-      <p>Modex ne met en œuvre aucune prise de décision automatisée produisant des effets juridiques à votre égard, ni aucun profilage publicitaire. Les publicités affichées sont exclusivement non-personnalisées.</p>
+      <p>Les échanges entre Modex et nos serveurs sont chiffrés (HTTPS). Les règles d'accès de notre base limitent ce que l'app peut lire et écrire&nbsp;: chaque joueur ne lit que ses propres colis, et les signalements peuvent être créés mais jamais relus depuis l'app. App Check aide à vérifier que les demandes viennent bien de Modex. Modex ne garde aucune donnée de paiement ni aucun mot de passe.</p>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2>8. Sécurité des données</h2>
+    <h2>8. Mineurs</h2>
     <div class="doc-body">
-      <p>Les données sont transmises via des connexions sécurisées (HTTPS/TLS). Firebase Firestore bénéficie des mesures de sécurité de Google Cloud Platform. Aucune donnée sensible (paiement, mot de passe) n'est stockée par Modex.</p>
+      <p>Modex est destiné à un public adulte et n'est pas dirigé vers les personnes de moins de 15 ans, âge à partir duquel un mineur peut consentir seul au traitement de ses données (article 45 de la loi Informatique et Libertés). Nous ne demandons pas votre date de naissance et ne collectons pas sciemment de données concernant des personnes de moins de 15 ans. La classification d'âge de l'App Store décrit le contenu du jeu, pas le public auquel il s'adresse.</p>
+      <p>Les achats intégrés d'un mineur doivent être autorisés par un parent ou tuteur, qui peut les contrôler depuis l'iPhone (Temps d'écran, «&nbsp;Demander à acheter&nbsp;»). Si vous êtes parent ou tuteur et souhaitez faire effacer les données de votre enfant, écrivez-nous à <a href="mailto:privacy@seventeeth.com">privacy@seventeeth.com</a> avec son numéro de joueur.</p>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2>9. Mineurs</h2>
+    <h2>9. Modifications</h2>
     <div class="doc-body">
-      <p>Modex est destiné à un public adulte. L'application n'est pas conçue pour, ni dirigée vers, les personnes de moins de <strong>15 ans</strong> — âge fixé par l'article 45 de la loi Informatique et Libertés comme seuil à partir duquel un mineur peut consentir seul au traitement de ses données personnelles. Nous ne collectons pas sciemment de données concernant des personnes de moins de 15 ans.</p>
-      <p>Nous ne demandons pas votre date de naissance. Si vous êtes parent ou tuteur et souhaitez faire supprimer les données de votre enfant, contactez-nous à <a href="mailto:privacy@seventeeth.com">privacy@seventeeth.com</a>.</p>
-      <p><strong>À propos des classifications d'âge des stores :</strong> la classification attribuée à Modex sur l'App Store reflète des critères de contenu définis par Apple (absence de violence, de contenu sensible, etc.). Cette classification est distincte du présent article et ne signifie pas que l'application est conçue pour, dirigée vers, ou destinée aux mineurs.</p>
+      <p>Nous pouvons modifier cette politique, notamment quand l'application évolue. Une modification importante sera signalée dans l'app ou par une mise à jour, et la date de dernière mise à jour figure en haut de cette page.</p>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2>10. Modifications de la présente politique</h2>
+    <h2>10. Contact</h2>
     <div class="doc-body">
-      <p>Nous nous réservons le droit de modifier cette politique à tout moment. Toute modification substantielle sera notifiée via une mise à jour de l'application ou un avis dans l'app. La date de dernière mise à jour est indiquée en haut de ce document.</p>
-    </div>
-  </section>
-
-  <section class="doc-sec">
-    <h2>11. Contact</h2>
-    <div class="doc-body">
-      <p>Pour toute question relative à cette politique de confidentialité :</p>
       <p>
-        <strong>Seventeeth</strong><br>
-        Email : <a href="mailto:privacy@seventeeth.com"><strong>privacy@seventeeth.com</strong></a>
+        Seventeeth, 200 rue de la Croix Nivert, 75015 Paris<br>
+        Données personnelles&nbsp;: <a href="mailto:privacy@seventeeth.com">privacy@seventeeth.com</a>
       </p>
     </div>
   </section>
 
   <div class="doc-sec doc-end">
-    <p class="doc-body doc-note"><em>Cette politique de confidentialité est rédigée conformément au Règlement (UE) 2016/679 (RGPD) et à la loi n°78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés.</em></p>
+    <p class="doc-body doc-note"><em>Cette politique est rédigée conformément au Règlement (UE) 2016/679 (RGPD) et à la loi n°78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés.</em></p>
   </div>
 </main>
 
 <footer class="foot doc-foot">
   <span>© 2026 seventeeth studio. Tous droits réservés.</span>
-  <nav aria-label="Informations légales"><a href="/legal.html" hreflang="en">Mentions légales</a><a href="/privacy.html" hreflang="en">Politique de confidentialité</a><a href="/terms.html" hreflang="en">Conditions d’utilisation</a><a href="/modex/support.html">Assistance</a></nav>
+  <nav aria-label="Informations légales"><a href="/modex/legal.html">Mentions légales</a><a href="/modex/privacy.html" aria-current="page">Politique de confidentialité</a><a href="/modex/terms.html">Conditions d’utilisation</a><a href="/modex/support.html">Assistance</a></nav>
 </footer>
 </body>
 </html>
